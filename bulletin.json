@@ -303,7 +303,6 @@
   },
   "attempt": "2027-01-01",
   "failed": [
-    "fsc",
     "nh"
   ],
   "alternatives": {

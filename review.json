@@ -1,71 +1,6 @@
 {
   "entries": [
     {
-      "id": "2632cd5b1618d0414008645aab151bb1291d96e1db552e9d0d26279519f274ab",
-      "topic": 0,
-      "title": "Labels of Subtotals (IFRS 18 Presentation and Disclosure in Financial Statements)",
-      "question": "MPM 이름에 제외한 모든 항목을 써야 하나요?",
-      "answer": "이름과 관련 주석 설명이 제1118호 요건을 충족하면 항목을 이름에 전부 열거할 필요는 없어요. 이름은 지표의 특성을 충실히 나타내야 하며 이용자를 오도해서는 안 돼요.",
-      "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
-      "status": "안건결정",
-      "checked": "2027-01-01",
-      "changed": false,
-      "source": "ifric",
-      "method": "rule"
-    },
-    {
-      "id": "698f63e219c79ee45e4f26bbb3821f99350e668bf05c19e0ee1fe9424fa41d65",
-      "topic": 0,
-      "title": "농협은행 · 연결감사보고서(2025.12) · ELS",
-      "question": "홍콩 H지수 상품 판매에 대한 제재가 진행 중일 때 어떻게 처리했나요?",
-      "answer": "제재 절차가 진행 중인 사안에 대해 기타충당부채를 인식했다고 밝혔어요. 이 문장에서는 충당부채 금액을 따로 제시하지 않았어요.",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003539",
-      "status": "은행 주석",
-      "checked": "2027-01-01",
-      "changed": false,
-      "source": "dart",
-      "method": "rule"
-    },
-    {
-      "id": "e73eae2cd46a06a728434f9bf0e5fa4d91461b220eb29dc5272073ac9627f91f",
-      "topic": 0,
-      "title": "농협은행 · 연결감사보고서(2025.12) · 제1118호",
-      "question": "제1118호가 재무제표에 미칠 영향은 얼마나 구체화됐나요?",
-      "answer": "은행은 재무제표에 미칠 영향을 검토 중이라고 밝혔어요. 영향이 없다고 결론 내린 단계로 해석하기는 어려워요.",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003539",
-      "status": "은행 주석",
-      "checked": "2027-01-01",
-      "changed": false,
-      "source": "dart",
-      "method": "rule"
-    },
-    {
-      "id": "14dc13fd74b6be558f557de9cfc6d308651957d917b5502b95876e8e3a3430ae",
-      "topic": 0,
-      "title": "국민은행 · 분기보고서(2026.09) · ELS",
-      "question": "ELS 과징금 등으로 공시한 충당부채는 얼마인가요?",
-      "answer": "주석에 ELS 과징금 등 관련 충당부채 177,299백만원이 포함돼요. 확정 과징금과의 차액을 곧바로 환입액으로 볼 수는 없어요.",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001567",
-      "status": "은행 주석",
-      "checked": "2027-01-01",
-      "changed": false,
-      "source": "dart",
-      "method": "rule"
-    },
-    {
-      "id": "5ea3e4401f2f01935f83ef4bf0f2404b4524433aee2b221e0371ebf2482b832f",
-      "topic": 0,
-      "title": "국민은행 · 분기보고서(2026.09) · 제1118호",
-      "question": "제1118호 최초 보고 일정과 평가 단계는 어떻게 공시했나요?",
-      "answer": "2027년 1분기 중간재무제표부터 적용할 예정이며 도입 영향에 대해 예비 평가를 진행했다고 밝혔어요.",
-      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001567",
-      "status": "은행 주석",
-      "checked": "2027-01-01",
-      "changed": false,
-      "source": "dart",
-      "method": "rule"
-    },
-    {
       "id": "4f7b5179557bf6b0213d7103596d3ba309e67d710269ece051967db9fd30b0ec",
       "topic": 0,
       "title": "우리은행 · 분기보고서(2026.09) · ELS",
@@ -128,6 +63,71 @@
       "checked": "2027-01-01",
       "changed": false,
       "source": "dart",
+      "method": "rule"
+    },
+    {
+      "id": "14dc13fd74b6be558f557de9cfc6d308651957d917b5502b95876e8e3a3430ae",
+      "topic": 0,
+      "title": "국민은행 · 분기보고서(2026.09) · ELS",
+      "question": "ELS 과징금 등으로 공시한 충당부채는 얼마인가요?",
+      "answer": "주석에 ELS 과징금 등 관련 충당부채 177,299백만원이 포함돼요. 확정 과징금과의 차액을 곧바로 환입액으로 볼 수는 없어요.",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001567",
+      "status": "은행 주석",
+      "checked": "2027-01-01",
+      "changed": false,
+      "source": "dart",
+      "method": "rule"
+    },
+    {
+      "id": "5ea3e4401f2f01935f83ef4bf0f2404b4524433aee2b221e0371ebf2482b832f",
+      "topic": 0,
+      "title": "국민은행 · 분기보고서(2026.09) · 제1118호",
+      "question": "제1118호 최초 보고 일정과 평가 단계는 어떻게 공시했나요?",
+      "answer": "2027년 1분기 중간재무제표부터 적용할 예정이며 도입 영향에 대해 예비 평가를 진행했다고 밝혔어요.",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001567",
+      "status": "은행 주석",
+      "checked": "2027-01-01",
+      "changed": false,
+      "source": "dart",
+      "method": "rule"
+    },
+    {
+      "id": "698f63e219c79ee45e4f26bbb3821f99350e668bf05c19e0ee1fe9424fa41d65",
+      "topic": 0,
+      "title": "농협은행 · 연결감사보고서(2025.12) · ELS",
+      "question": "홍콩 H지수 상품 판매에 대한 제재가 진행 중일 때 어떻게 처리했나요?",
+      "answer": "제재 절차가 진행 중인 사안에 대해 기타충당부채를 인식했다고 밝혔어요. 이 문장에서는 충당부채 금액을 따로 제시하지 않았어요.",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003539",
+      "status": "은행 주석",
+      "checked": "2027-01-01",
+      "changed": false,
+      "source": "dart",
+      "method": "rule"
+    },
+    {
+      "id": "e73eae2cd46a06a728434f9bf0e5fa4d91461b220eb29dc5272073ac9627f91f",
+      "topic": 0,
+      "title": "농협은행 · 연결감사보고서(2025.12) · 제1118호",
+      "question": "제1118호가 재무제표에 미칠 영향은 얼마나 구체화됐나요?",
+      "answer": "은행은 재무제표에 미칠 영향을 검토 중이라고 밝혔어요. 영향이 없다고 결론 내린 단계로 해석하기는 어려워요.",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003539",
+      "status": "은행 주석",
+      "checked": "2027-01-01",
+      "changed": false,
+      "source": "dart",
+      "method": "rule"
+    },
+    {
+      "id": "2632cd5b1618d0414008645aab151bb1291d96e1db552e9d0d26279519f274ab",
+      "topic": 0,
+      "title": "Labels of Subtotals (IFRS 18 Presentation and Disclosure in Financial Statements)",
+      "question": "MPM 이름에 제외한 모든 항목을 써야 하나요?",
+      "answer": "이름과 관련 주석 설명이 제1118호 요건을 충족하면 항목을 이름에 전부 열거할 필요는 없어요. 이름은 지표의 특성을 충실히 나타내야 하며 이용자를 오도해서는 안 돼요.",
+      "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+      "status": "안건결정",
+      "checked": "2027-01-01",
+      "changed": false,
+      "source": "ifric",
       "method": "rule"
     }
   ],
@@ -196,7 +196,7 @@
   "pending": 2,
   "checked": "2027-01-01",
   "attempts": {
-    "002a26fe6f9992472e0abce9c9721e45de84e7f4a156cd5981efdd7ff5691989": 1,
-    "650da8ac681bfff32ca01d6162f120fd64f21e641f7cc5648af1e9e65c32e9e8": 1
+    "002a26fe6f9992472e0abce9c9721e45de84e7f4a156cd5981efdd7ff5691989": 2,
+    "650da8ac681bfff32ca01d6162f120fd64f21e641f7cc5648af1e9e65c32e9e8": 2
   }
 }
