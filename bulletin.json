@@ -1,0 +1,195 @@
+{
+  "sources": {
+    "ifric": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "IFRIC Update",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Management-defined Performance Measures—Gross Profit Measures (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Reduction of an Interest in an Associate using a Price Return Swap (IAS 28)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Management-defined Performance Measures—Hypothetical Income and Expenses (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Assessment of Specified Main Business Activities for a Manufacturer-Lessor (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Presentation of Operating Expenses (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Labels of Subtotals (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Classification of Income and Expenses from Cash and Cash Equivalents (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Classification of Income and Expenses when an Entity Has a Main Business Activity of Providing Financing to Customers (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Management-defined Performance Measures—Public Communications (IFRS 18)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "Control Assessment for a Single-investor Fund (IFRS 10)",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+          "date": "2026-11"
+        },
+        {
+          "title": "IFRIC Update",
+          "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-september-2026/",
+          "date": "2026-09"
+        }
+      ]
+    },
+    "iasb": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "IASB Update",
+          "url": "https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-december-2026/",
+          "date": "2026-12"
+        },
+        {
+          "title": "IASB Update",
+          "url": "https://www.ifrs.org/news-and-events/updates/iasb/2026/iasb-update-november-2026/",
+          "date": "2026-11"
+        }
+      ]
+    },
+    "mpm": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "은행 MPM · 잠정 결정 후속 검토",
+          "url": "https://www.ifrs.org/projects/work-plan/management-defined-performance-measures-gross-profit-measures-ifrs-18/",
+          "date": ""
+        }
+      ]
+    },
+    "fvoci": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "FVOCI 지분상품 처분 · 잠정 결정 후속 검토",
+          "url": "https://www.ifrs.org/projects/work-plan/sale-equity-investments-measured-fair-value-income/",
+          "date": ""
+        }
+      ]
+    },
+    "kasb": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "[보도자료] ’26.12월 한국회계기준원 질의회신 요약 공개",
+          "url": "https://www.kasb.or.kr/front/board/comm020View.do?seq=542&siteCd=002000000000000",
+          "date": ""
+        },
+        {
+          "title": "[보도자료] K-IFRS 제1118호 시행에 대비하여 실무 적용지원 자료와 주석공시 사례를 안내합니다",
+          "url": "https://www.kasb.or.kr/front/board/comm020View.do?seq=541&siteCd=002000000000000",
+          "date": ""
+        },
+        {
+          "title": "[보도자료] 2026년 K-IFRS 질의회신 교육 제공",
+          "url": "https://www.kasb.or.kr/front/board/comm020View.do?seq=540&siteCd=002000000000000",
+          "date": ""
+        },
+        {
+          "title": "[보도자료] 한국채택국제회계기준 및 일반기업회계기준 개정",
+          "url": "https://www.kasb.or.kr/front/board/comm020View.do?seq=539&siteCd=002000000000000",
+          "date": ""
+        },
+        {
+          "title": "[보도참고자료] 주가수익스왑(PRS) 회계처리 논의 진행경과를 알려드립니다.",
+          "url": "https://www.kasb.or.kr/front/board/comm020View.do?seq=538&siteCd=002000000000000",
+          "date": ""
+        },
+        {
+          "title": "[보도자료] 한국회계기준원 산하 한국회계연구원(KARI) KARI Accounting and Sustainability Research Seminar 개최",
+          "url": "https://www.kasb.or.kr/front/board/comm020View.do?seq=537&siteCd=002000000000000",
+          "date": ""
+        },
+        {
+          "title": "한국채택국제회계기준 수정목록 26-2 발표",
+          "url": "https://www.kasb.or.kr/front/board/comm010View.do?seq=2224&siteCd=002000000000000",
+          "date": ""
+        }
+      ]
+    },
+    "fsc": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "IFRS17의 내실화를 통해 보험산업의 지속가능한 성장을 뒷받침해 나가겠습니다.",
+          "url": "https://www.fsc.go.kr/no010101/88471",
+          "date": ""
+        }
+      ]
+    },
+    "nh": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "농협은행 · 2026 1분기 농협은행 현황",
+          "url": "https://www.nhbank.com/upload/dscls/2366/2026%201%EB%B6%84%EA%B8%B0%20%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89%20%ED%98%84%ED%99%A9.pdf",
+          "date": ""
+        },
+        {
+          "title": "농협은행 · 2026년 상반기 농협은행 현황",
+          "url": "https://www.nhbank.com/upload/dscls/2397/2026%EB%85%84%20%EC%83%81%EB%B0%98%EA%B8%B0%20%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89%20%ED%98%84%ED%99%A9.pdf",
+          "date": ""
+        },
+        {
+          "title": "농협은행 · 2026 3분기 농협은행 현황",
+          "url": "https://www.nhbank.com/upload/dscls/2432/2026%203%EB%B6%84%EA%B8%B0%20%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89%20%ED%98%84%ED%99%A9.pdf",
+          "date": ""
+        },
+        {
+          "title": "농협은행 · 2025 농협은행 현황",
+          "url": "https://www.nhbank.com/upload/dscls/2343/2025%20%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89%20%ED%98%84%ED%99%A9.pdf",
+          "date": ""
+        },
+        {
+          "title": "농협은행 · 2025년 3분기 농협은행 현황_웹용",
+          "url": "https://www.nhbank.com/upload/dscls/2305/2025%EB%85%84%203%EB%B6%84%EA%B8%B0%20%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89%20%ED%98%84%ED%99%A9_%EC%9B%B9%EC%9A%A9.pdf",
+          "date": ""
+        },
+        {
+          "title": "농협은행 · 농협은행_감사보고서_연결_FN2025",
+          "url": "https://www.nhbank.com/upload/dscls/2345/%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89_%EA%B0%90%EC%82%AC%EB%B3%B4%EA%B3%A0%EC%84%9C_%EC%97%B0%EA%B2%B0_FN2025.pdf",
+          "date": ""
+        }
+      ]
+    },
+    "dart": {
+      "checked": "2027-01-01",
+      "items": []
+    }
+  },
+  "attempt": "2027-01-01",
+  "failed": []
+}

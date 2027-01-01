@@ -149,11 +149,21 @@ dialog h2{margin-bottom:10px}
 @media(min-width:625px){.head{padding-block:25px 23px}.art{width:144px}.issue summary b{font-size:1.16rem}.paper,summary{padding:19px 22px}.inside{padding-inline:22px}.bookmark{top:10px;right:10px}.stat{margin-top:20px}.filters select{max-width:245px}.filters{justify-content:space-between}.headtext{width:72%}}
 @media(max-width:360px){nav .wrap{gap:1px}nav a{font-size:.88rem}.filters select,.filters button{font-size:.87rem}.headtext{width:76%}.art{width:23%}h1{font-size:1.64rem}.head p{font-size:.8rem}summary,.paper{padding:14px}.filters button{padding-inline:9px}.stat span{font-size:.8rem}.examples button{padding-inline:9px}}
 /*BANKCSS*/
+.feed{background:var(--paper);border-radius:13px}
+.feed summary{padding:13px 15px}
+.feed summary:after{top:19px;bottom:auto}
+.feed summary b{font-size:.93rem;color:var(--accent)}
+.feed .inside{padding-top:13px}
+.feed ul{padding:0;list-style:none}
+.feed li{margin:0;border-bottom:1px solid var(--rule)}
+.feed a{display:block;padding:10px 0;line-height:1.5;min-height:44px;font-size:.93rem;word-break:normal}
+#watchList .watch{margin-bottom:10px}
+
 </style>
 </head>
 <body>
 <header><div class="wrap head">
-<div class="headtext"><div class="over">K-IFRS　/　은행 실무</div><h1>회계 쟁점 노트</h1><p>2027년 1월 1일 기준 · 검토본</p></div>
+<div class="headtext"><div class="over">K-IFRS　/　은행 실무</div><h1>회계 쟁점 노트</h1><p>해설 갱신 <!--DATE--> · 검토본</p></div>
 <svg class="art" viewBox="0 0 160 128" aria-hidden="true" fill="none" stroke="#142640" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
 <ellipse cx="84" cy="112" rx="70" ry="8" fill="#e9c45d" stroke="none"/>
 <g transform="rotate(-10 80 60)"><rect x="27" y="14" width="95" height="97" rx="8" fill="#306bc7"/>
@@ -179,6 +189,7 @@ dialog h2{margin-bottom:10px}
 <section id="single" hidden></section>
 <section id="v-issues">
 <button id="changeSummary" hidden></button>
+<!--FEED-->
 <div id="watchList"></div>
 <div class="filters"><select id="type" aria-label="쟁점 분류"></select><button id="saved" aria-pressed="false"></button></div>
 <div class="stat"><b id="issueCount" aria-live="polite"></b><span>답을 떠올린 뒤 펼쳐 보세요.</span></div>
