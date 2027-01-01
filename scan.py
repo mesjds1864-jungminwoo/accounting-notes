@@ -20,15 +20,21 @@ NH = 'https://www.nhbank.com'
 FSC = 'https://www.fsc.go.kr'
 BANKS = ['국민은행','신한은행','하나은행','우리은행','농협은행']
 PROJECT = {'mpm':'management-defined-performance-measures-gross-profit-measures-ifrs-18','fvoci':'sale-equity-investments-measured-fair-value-income'}
+sessions={}
 def doc(url):
-    for attempt in range(2):
+    origin=url.split('/')[2]
+    if origin not in sessions:sessions[origin]=requests.Session()
+    tries=3 if origin=='dart.fss.or.kr' else 2
+    for attempt in range(tries):
         try:
-            res=requests.get(url,timeout=(7,14),allow_redirects=False)
+            res=sessions[origin].get(url,timeout=(7,14),allow_redirects=False)
             if res.status_code!=200: raise ValueError('HTTP '+str(res.status_code))
             return BeautifulSoup(res.content.decode('utf8'),'html.parser')
         except (ValueError, requests.RequestException):
-            if attempt: raise
-            time.sleep(2)
+            if attempt+1>=tries: raise
+            sessions[origin].close()
+            sessions[origin]=requests.Session()
+            time.sleep(2**(attempt+1))
 
 def add(rows,title,url,date=''):
     title=' '.join(title.split())[:176]
@@ -121,7 +127,7 @@ def filings(last):
         start+=dt.timedelta(days=1)
         page=1
         while True:
-            time.sleep(.38)
+            time.sleep(.85)
             p=doc(DART+'/dsac001/mainG.do?selectDate='+stamp+'&currentPage='+str(page))
             info=p.select_one('.pageInfo')
             if not info:

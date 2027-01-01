@@ -191,8 +191,5 @@
     }
   },
   "attempt": "2027-01-01",
-  "failed": [
-    "nh",
-    "dart"
-  ]
+  "failed": []
 }
