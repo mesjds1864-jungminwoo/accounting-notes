@@ -1,13 +1,14 @@
 """Collect public references only. Never infer an accounting conclusion from a heading."""
 import calendar, datetime as dt, json, re, time
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, urlencode
 import sys
 if __name__=='__main__' and '--system-trust' in sys.argv:
     import truststore
     truststore.inject_into_ssl()
 import requests
 from bs4 import BeautifulSoup
+CIKS = {'국민은행':'00386937','신한은행':'00149293','하나은행':'00158909','우리은행':'00254045','농협은행':'00908757'}
 
 today = dt.datetime.now(dt.timezone(dt.timedelta(hours=9))).date()
 day = today.isoformat()
@@ -24,7 +25,7 @@ sessions={}
 def doc(url):
     origin=url.split('/')[2]
     if origin not in sessions:sessions[origin]=requests.Session()
-    tries=3 if origin=='dart.fss.or.kr' else 2
+    tries=4 if origin=='dart.fss.or.kr' else 2
     for attempt in range(tries):
         try:
             res=sessions[origin].get(url,timeout=(7,14),allow_redirects=False)
@@ -34,7 +35,7 @@ def doc(url):
             if attempt+1>=tries: raise
             sessions[origin].close()
             sessions[origin]=requests.Session()
-            time.sleep(2**(attempt+1))
+            time.sleep(3**(attempt+1))
 
 def add(rows,title,url,date=''):
     title=' '.join(title.split())[:176]
@@ -116,7 +117,7 @@ def nh():
         if not count:raise ValueError('NH '+suffix)
     return rows
 
-def filings(last):
+def daily(last):
     rows=[]
     start=today-dt.timedelta(days=8)
     if last:start=min(start,dt.date.fromisoformat(last))
@@ -151,6 +152,37 @@ def filings(last):
     if not days:raise ValueError('no DART pages')
     return rows
 
+def company(bank,end=today):
+    # One targeted query per unlisted bank. A year of overlap also finds amendments.
+    params=dict(currentPage=1,textCrpCik=CIKS[bank],textCrpNm=bank,option='corp',
+        startDate=(end-dt.timedelta(days=364)).strftime('%Y%m%d'),endDate=end.strftime('%Y%m%d'),
+        publicType=['A001','A002','A003','F001','F002'],pageCount=100)
+    url=DART+'/dsab007/detailSearch.ax?'+urlencode(params,doseq=True)
+    p=doc(url)
+    rows=[]
+    for row in p.select('tbody tr'):
+        a=row.select('a')
+        if len(a)<2 or a[0].get_text(strip=True)!=bank or CIKS[bank] not in a[0].get('href',''):continue
+        name=''.join(a[1].text.split())
+        receipt=re.fullmatch(r'/dsaf001/main.do\?rcpNo=(\d{14})',a[1].get('href',''))
+        if receipt and re.search('사업보고서|반기보고서|분기보고서|감사보고서',name):
+            date=dt.datetime.strptime(receipt[1][:8],'%Y%m%d').date().isoformat()
+            add(rows,bank+' · '+name,DART+receipt[0],date)
+    if not rows or not re.search(r'\[1\s*/\s*1\]',p.get_text()):raise ValueError('DART '+bank)
+    return rows
+
+def filings(last):
+    rows=[]
+    for bank in BANKS:
+        try:rows+=company(bank)
+        except (ValueError,requests.RequestException):
+            # Do not lose other companies when an individual listing fails.
+            print('::warning::DART daily fallback',bank)
+            rows+=daily(last)
+            break
+        time.sleep(2)
+    return sorted(rows,key=lambda r:r['date'],reverse=True)
+
 def merge(old,items,category):
     if not items and category not in ('dart','fsc'):raise ValueError('empty')
     merged={}
@@ -166,7 +198,8 @@ def main():
     if '--retry' in sys.argv:
         if not data.get('failed'):return
         if data.get('attempt')==day:tasks={k:tasks[k] for k in data['failed']}
-    data.update(attempt=day,failed=[])
+    data.update(attempt=day,failed=[],alternatives={})
+    if 'dart' in tasks:tasks['nh']=tasks.pop('nh') if 'nh' in tasks else nh
     for key,fn in tasks.items():
         try:
             items=fn()
@@ -176,6 +209,12 @@ def main():
         except Exception as e:
             print('::warning::'+key+' '+type(e).__name__+' '+str(e)[-210:],flush=True)
             data['failed'].append(key)
+    if 'nh' in data['failed']:
+        if 'dart' not in data['failed'] and sources.get('dart',{}).get('checked')==day:
+            audits=[row for row in sources['dart']['items'] if row['title'].startswith('농협은행 · ') and '감사보고서' in row['title']]
+            if audits:
+                data['alternatives']['nh']=dict(checked=day,items=audits)
+                print('NH: DART audit fallback',len(audits),audits[0]['date'])
     if len(data['failed'])==len(tasks):raise SystemExit('All sources unavailable')
     file.write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf8'))
 if __name__=='__main__':main()

@@ -12,7 +12,7 @@ class Checks(unittest.TestCase):
         <tr><td><a>하나은행</a></td><td><a href="/dsaf001/main.do?rcpNo=20261116001283">투자설명서</a></td></tr>
         </tbody></table>""",'html.parser')
         with patch.object(scan,'doc',return_value=sample),patch.object(scan.time,'sleep'):
-            rows=scan.filings(None)
+            rows=scan.daily(None)
         newest=scan.merge({},rows,'dart')
         self.assertEqual(len(newest['items']),1)
         self.assertIn('기재정정',newest['items'][0]['title'])

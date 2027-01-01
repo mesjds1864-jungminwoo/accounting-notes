@@ -14,17 +14,11 @@ jobs:
           bash model.sh
           python - <<'PY'
           import requests
-          r=requests.post('http://127.0.0.1:8092/v1/chat/completions',json={'model':'local','messages':[{'role':'user','content':'다음 발표를 한국어 한 문장으로 요약해. The Committee tentatively decided not to add a standard-setting project. It did not determine how to account for the transfer.'}],'temperature':0,'max_tokens':120},timeout=120)
+          r=requests.post('http://127.0.0.1:8092/v1/chat/completions',json={'model':'local','messages':[{'role':'user','content':'다음 발표를 한국어 한 문장으로 요약해. The Committee tentatively decided not to add a standard-setting project. It did not determine how to account for the transfer.'}],'temperature':0.35,'repeat_penalty':1.12,'max_tokens':120},timeout=120)
           print('TEST',r.status_code,r.text[:550])
           r.raise_for_status()
           PY
-      - name: 금융기관 공식 공시 경로 확인
-        run: |
-          python - <<'PY'
-          import requests
-          for url in ['https://nhbank.com/goSubPage.do?srchGb=KO_NHIR_02','https://www.nhbank.com/goSubPage.do?srchGb=KO_NHIR_02','https://www.nhfg.co.kr/','https://dart.fss.or.kr/api/companyRSS.xml?crpCd=00386937','https://www.nonghyup.com/introduce/operation/bank.do']:
-              try:
-                  r=requests.get(url,timeout=12)
-                  print('SOURCE',url,r.status_code,len(r.content),r.content.count(b'fn_goDownfile'),r.url[:70])
-              except Exception as e:print('SOURCE',url,type(e).__name__)
-          PY
+      - run: |
+          python -m pip install -q requests beautifulsoup4
+          python -B scan.py
+          python -c "import json; d=json.load(open('bulletin.json')); print('REPORTS',len(d['sources']['dart']['items']),d['failed'],d.get('alternatives',{}))"
