@@ -1,6 +1,32 @@
 {
   "entries": [
     {
+      "id": "002a26fe6f9992472e0abce9c9721e45de84e7f4a156cd5981efdd7ff5691989",
+      "topic": 0,
+      "title": "신한은행 · 분기보고서(2026.09) · 제1118호",
+      "question": "손익 범주를 바꾸면 당기순손익도 달라지나요?",
+      "answer": "은행은 영업손익 등 일부 중간합계가 달라질 것으로 예상했어요. 범주 재분류 자체로는 당기순손익이 변하지 않으며, 구체적인 재무 영향은 산정 중이라고 밝혔어요.",
+      "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001132",
+      "status": "은행 주석",
+      "checked": "2027-01-02",
+      "changed": false,
+      "source": "dart",
+      "method": "rule"
+    },
+    {
+      "id": "650da8ac681bfff32ca01d6162f120fd64f21e641f7cc5648af1e9e65c32e9e8",
+      "topic": 0,
+      "title": "Assessment of Specified Main Business Activities for a Manufacturer-Lessor (IFRS 18 Presentation and Disclosure in Financial Statements)",
+      "question": "차량 제조사의 금융리스와 운용리스를 한 사업으로 평가해도 될까요?",
+      "answer": "이 사례에서는 두 리스를 합쳐 고객 금융을 제공하는 주된 사업으로 보는 판단이 합리적이었어요. 리스의 성격과 관리·자금조달 방식 등 실제 사업 증거를 함께 살펴야 해요.",
+      "url": "https://www.ifrs.org/news-and-events/updates/ifric/2026/ifric-update-november-2026/",
+      "status": "안건결정",
+      "checked": "2027-01-02",
+      "changed": false,
+      "source": "ifric",
+      "method": "rule"
+    },
+    {
       "id": "4f7b5179557bf6b0213d7103596d3ba309e67d710269ece051967db9fd30b0ec",
       "topic": 0,
       "title": "우리은행 · 분기보고서(2026.09) · ELS",
@@ -153,7 +179,9 @@
     "14dc13fd74b6be558f557de9cfc6d308651957d917b5502b95876e8e3a3430ae",
     "e73eae2cd46a06a728434f9bf0e5fa4d91461b220eb29dc5272073ac9627f91f",
     "698f63e219c79ee45e4f26bbb3821f99350e668bf05c19e0ee1fe9424fa41d65",
-    "2632cd5b1618d0414008645aab151bb1291d96e1db552e9d0d26279519f274ab"
+    "2632cd5b1618d0414008645aab151bb1291d96e1db552e9d0d26279519f274ab",
+    "002a26fe6f9992472e0abce9c9721e45de84e7f4a156cd5981efdd7ff5691989",
+    "650da8ac681bfff32ca01d6162f120fd64f21e641f7cc5648af1e9e65c32e9e8"
   ],
   "known": [
     "https://www.nhbank.com/upload/dscls/2366/2026%201%EB%B6%84%EA%B8%B0%20%EB%86%8D%ED%98%91%EC%9D%80%ED%96%89%20%ED%98%84%ED%99%A9.pdf",
@@ -191,12 +219,10 @@
     "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003539",
     "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261113001567",
     "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001207",
-    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001281"
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001281",
+    "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20261116001132"
   ],
-  "pending": 2,
-  "checked": "2027-01-01",
-  "attempts": {
-    "002a26fe6f9992472e0abce9c9721e45de84e7f4a156cd5981efdd7ff5691989": 2,
-    "650da8ac681bfff32ca01d6162f120fd64f21e641f7cc5648af1e9e65c32e9e8": 2
-  }
+  "pending": 0,
+  "checked": "2027-01-02",
+  "attempts": {}
 }
