@@ -26,13 +26,18 @@ function render(data,bank=false){
    }
    rows.sort((a,b)=>b.date.localeCompare(a.date))
   }
+  const alt=k==='nh'&&data.alternatives?.nh
+  const backup=alt?'<p class="warning">농협은행 홈페이지 연결 지연 · 분기 경영공시는 이전 목록을 유지했어요. 아래 감사보고서는 DART에서 '+date(alt.checked)+'에 확인했어요.</p>'+alt.items.map(a=>{
+   assert(/^https:\/\/dart\.fss\.or\.kr\/dsaf001\/main\.do\?rcpNo=\d{14}$/.test(a.url)&&alt.checked===data.attempt)
+   return '<a href="'+a.url+'" target="_blank" rel="noopener noreferrer">'+h(a.title)+' ↗</a>'
+  }).join(''):''
   const list=rows.map(x=>{
    const u=new URL(x.url)
    assert(u.protocol==='https:'&&u.hostname===domain&&!u.username&&!u.password&&!u.port&&x.title.length<=200)
    return '<li><a href="'+h(u.href)+'" rel="noopener noreferrer" target="_blank">'+(x.date?'<small>'+h(date(x.date))+'</small>　':'')+h(x.title)+'&nbsp;↗</a></li>'
   }).join('')
-  return '<h3>'+label+'</h3><p class="small">'+(failed.includes(k)?'접속 실패 · 이전 자료 ':'목록 확인 ')+date(src.checked)+'</p>'+(list?'<ul>'+list+'</ul>':'<p>수집 범위에서 관련 항목을 찾지 못했어요.</p>')
+  return '<h3>'+label+'</h3>'+backup+'<p class="small">'+(failed.includes(k)?(alt?'경영공시 마지막 확인 ':'접속 실패 · 이전 자료 '):'목록 확인 ')+date(src.checked)+'</p>'+(list?'<ul>'+list+'</ul>':'<p>수집 범위에서 관련 항목을 찾지 못했어요.</p>')
  }).join('')
- return '<details class="feed"><summary><b>'+summary+'</b>'+(failed.length?'<span class="small">'+failed.length+'곳은 지난 자료 유지</span>':'')+'</summary><div class="inside"><p class="small">'+(bank?'최근 공시와 비교표의 근거 자료예요. 원문을 검토한 뒤 해당 보고 기간의 금액과 설명을 반영해요.':'매주 공개 목록을 수집해요. 회계처리 결론과 공시 금액은 아래 쟁점과 비교표에 적힌 확인일을 기준으로 보세요.')+'</p>'+groups+'</div></details>'
+ return '<details class="feed"><summary><b>'+summary+'</b>'+(failed.length?'<span class="small">'+failed.length+'곳은 지난 자료 유지</span>':'')+'</summary><div class="inside"><p class="small">'+(bank?'최근 공시와 비교표의 근거 자료예요. 자동 검토 결과는 위의 은행 주석 검토에서 확인하세요. 아래 과거 비교표는 해당 시점의 자료예요.':'매주 공개 목록을 수집해요. 회계처리 결론과 공시 금액은 아래 쟁점과 비교표에 적힌 확인일을 기준으로 보세요.')+'</p>'+groups+'</div></details>'
 }
 module.exports=render

@@ -128,9 +128,10 @@ function find(){
  $('clear').hidden=!$('q').value
  const usable=ids.length||groups.length||pars.length
  const hits=usable?I.filter((x,i)=>ids.every(n=>x.p.includes(nameOf(n)))&&groups.every(g=>g.some(t=>issueText[i].includes(t)))&&pars.every(p=>matchesParagraph({s:x.p.split(' · ').map(z=>[z.match(/제(\d{4})호/)?.[1],z.replace(/제\d{4}호/,'')])},p,ids))):[]
- $('matches').innerHTML=hits.map(x=>issue(x)).join('')
- $('jump').hidden=!hits.length
- $('hitCount').textContent='관련 쟁점 '+hits.length+'개'
+ const auto=raw.length>1?reviews.filter(r=>normalize(r.title+r.question+r.answer).includes(normalize(raw))):[]
+ $('matches').innerHTML=hits.map(x=>issue(x)).join('')+auto.map(r=>'<details><summary><span class="meta">AI 검토 · '+esc(r.status)+'</span><b>'+esc(r.question)+'</b></summary><div class="inside"><p>'+esc(r.answer)+'</p>'+sources([[r.title,r.url]])+'</div></details>').join('')
+ $('jump').hidden=!hits.length&&!auto.length
+ $('hitCount').textContent='관련 쟁점 '+(hits.length+auto.length)+'개'
  let r=C.filter(x=>(!area||area===x.a)&&ids.every(n=>contains(x,n))&&pars.every(p=>matchesParagraph(x,p,ids)))
  const notes=[]
  if(groups.length){

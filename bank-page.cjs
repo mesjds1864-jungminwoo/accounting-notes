@@ -38,7 +38,7 @@ function panel(t,p){
  const comment=q?'4개 은행은 DART 분기보고서의 은행 연결 주석을, 농협은 은행 경영공시를 사용했어요. 5곳의 연결 주석을 같이 보려면 2025년 말을 선택하세요.':'5개 은행의 연말 연결재무제표 기준이에요. 국민·신한은 정정 보고서를 사용했어요.'+(els?' 하나은행의 잔액은 2026년 3분기 주석에 나온 전기말 비교액이에요.':'')
  return `<div class="comparison ${t} ${p}" data-topic="${t}" data-period="${p}">
  ${head}<div class="bankSheet">${banks.map(b=>row(b,t,p)).join('')}</div>${result}
- <p class="small coverage">${comment}</p><p class="small">2027.01.01에 확인한 공개 자료예요. 자동 갱신되지 않으니 이후 정정 여부를 원문에서 확인하세요.</p>
+ <p class="small coverage">${comment}</p><p class="small">2027.01.01에 확인한 공개 자료예요. 후속 공시와 정정 내역은 위의 은행 공시 원문과 주간 검토를 함께 보세요.</p>
  </div>`
 }
 module.exports=()=>`<section id="v-banks" hidden>

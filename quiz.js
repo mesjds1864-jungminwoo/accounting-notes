@@ -42,11 +42,12 @@ function quizHtml(run,solo=false){
  const progress=solo?'':`<div class="row quizHead"><b>${pos+1} / ${n} 문장</b><span>정답 ${score}개</span></div><progress aria-label="풀이 진행률" max="${n}" value="${answers.length}"></progress>`
  return `<div class="paper">${progress}
  <div class="meta"><span class="pill">${isIssue?(x.quizTopic||x.topic):x.a}</span>${isIssue?x.st+' · '+x.d.replace('-','.'):'기본 개념'}</div>
- <h2 class="quizTitle" tabindex="-1">${esc(x.s)}</h2>
+ <h2 class="quizTitle" tabindex="-1">${(x.original?'당시 판단 · '+x.original.d+'　':'')+esc(x.s)}</h2>
  ${!done?`<div class="choice"><button class="soft" data-pick="1">맞아요</button><button class="soft" data-pick="0">틀려요</button></div>`:
  `<div class="verdict ${ok?'':'miss'}" role="status" tabindex="-1">${ok?'정답이에요':'오답에 담았어요'} · 정답은 ‘${x.o?'맞아요':'틀려요'}’</div>
  ${schedule[k]?'<div class="dueLine">다음 복습　'+(schedule[k].due<=dateKey()?'오늘':shortDate(schedule[k].due))+'</div>':''}
- ${reason('이유',x.r)}${reason(isIssue?'판단 기준':'한 걸음 더',isIssue?x.w:x.x)}
+ ${reason('이유',x.original?.r||x.r)}${reason(isIssue?'판단 기준':'한 걸음 더',isIssue?(x.original?.w||x.w):x.x)}
+ ${x.original?reason('후속 결정 · 자동 검토',x.r):''}
  ${watchNotice(x)?`<p class="warning" data-watch="${x.id}">${watchNotice(x)}</p>`:''}
  <h3>관련 문단</h3><p>${esc(x.p)}</p>
  ${solo?'<button class="primary full" data-back>원래 화면으로</button>':`<button class="primary full" data-next>${pos+1===n?'결과 보기':'다음 문장'}</button>`}

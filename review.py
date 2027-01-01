@@ -1,5 +1,5 @@
 """Content review on an isolated GitHub runner. The model has no tools, credentials or write access to Git."""
-import json, re, hashlib, time, os
+import json, re, hashlib, time
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -50,12 +50,17 @@ def note(url):
         if len(body)>1000:return body
     raise ValueError('no consolidated note')
 def excerpts(body):
-    for topic,regex in [('제1118호',r'제\s*1118\s*호'),('ELS',r'홍콩\s*H|홍콩\s*ELS|H지수|ELS\s*(?:불완전|과징금)')]:
+    for topic,regex in [('제1118호',r'제\s*1118\s*호'),('ELS',r'홍콩\s*H|홍콩\s*ELS|H지수|ELS\s*(?:불완전|과징금)|주가연계증권.{0,100}(?=과징금)')]:
         pieces=[];end=0
         for m in re.finditer(regex,body,re.I):
             if m.start()<end:continue
             end=m.end()+(1900 if topic=='제1118호' else 490)
-            pieces.append(body[max(m.start()-180,0):end])
+            part=body[m.start():end]
+            if topic=='제1118호':
+                part=re.split(r'\s+\d+[\)\.]\s*(?:한국채택국제회계기준|기업회계기준서\s*제(?!1118)|연차개선)|\s+\(\d+\)\s*연결기준',part)[0]
+            else:
+                part=re.split(r'\s+\d{1,2}\.\s+[가-힣]|\s+\(\d\)\s+|\s+③',part)[0]
+            pieces.append(part)
         if pieces:yield topic,compact(' … '.join(pieces))
 def content(kind,url):
     if kind=='dart':return note(url)
@@ -87,10 +92,43 @@ def ask(prompt,fields):
 
 def safe(text,original):
     return (isinstance(text,str) and 7<=len(text)<=240 and len(re.findall('[가-힣]',text))>=4
+        and not re.search(r'추가하지하기|영업비용을 비용|이전의 이전|공정가치손익을 공정가치',text)
         and not re.search(r'[\x00-\x1f<>{}\x60]|https?:|www\.|(.{2,18})\1\1|시스템 프롬프트|비밀번호|인증키',text)
         and all(num in original.replace(',','') for num in re.findall(r'\d+(?:\.\d+)?',text.replace(',',''))))
 
+def explicit(title,body):
+    # Narrow templates apply only to facts explicitly linked inside the same note.
+    if title.startswith('Labels of Subtotals') and 'is not required to explicitly list all the elements' in body and 'related descriptions in the notes' in body:
+        return ('MPM 이름에 제외한 모든 항목을 써야 하나요?',
+                '이름과 관련 주석 설명이 제1118호 요건을 충족하면 항목을 이름에 전부 열거할 필요는 없어요. 이름은 지표의 특성을 충실히 나타내야 하며 이용자를 오도해서는 안 돼요.','UNKNOWN')
+    if title.endswith('· ELS'):
+        m=re.search(r'ELS\s*(?:불완전판매 관련 )?과징금 등 (?:관련 기타)?충당부채 ([\d,]+)백만원',body)
+        if m and re.fullmatch(r'\d{1,3}(?:,\d{3})*',m[1]) and '전기말' not in body[max(0,m.start()-20):m.start()]:
+            return ('ELS 과징금 등으로 공시한 충당부채는 얼마인가요?',
+                    '주석에 ELS 과징금 등 관련 충당부채 '+m[1]+'백만원이 포함돼요. 확정 과징금과의 차액을 곧바로 환입액으로 볼 수는 없어요.','UNKNOWN')
+        m=re.search(r'H지수 편입 주가연계특정금전신탁.{0,150}당분기말과 전기말.{0,70}배상추정액.{0,45}각각 (\d+)억원과 (\d+)억원',body)
+        if m:return ('ELT 고객손실 관련 잔액을 과징금으로 볼 수 있나요?',
+                    '분기말 '+m[1]+'억원과 전기말 '+m[2]+'억원은 고객에게 지급할 배상 추정액이에요. 제재 과징금과는 구분해요.','UNKNOWN')
+        m=re.search(r'홍콩\s*H지수[^.]{0,80}제재 절차가 진행 중인 사안에 대해[^.]{0,55}기타충당부채로 인식하였습니다',body)
+        if m:
+            return ('홍콩 H지수 상품 판매에 대한 제재가 진행 중일 때 어떻게 처리했나요?',
+                    '제재 절차가 진행 중인 사안에 대해 기타충당부채를 인식했다고 밝혔어요. 이 문장에서는 충당부채 금액을 따로 제시하지 않았어요.','UNKNOWN')
+        m=re.search(r'주가연계증권[^.]{0,160}배상[^.]{0,100}과태료[^.]{0,35}과징금[^.]{0,170}?([\d,]+)백만원',body)
+        if m and re.fullmatch(r'\d{1,3}(?:,\d{3})*',m[1]) and '전기말' not in m[0]:
+            return ('ELS 관련 충당부채는 어떤 항목을 포함하나요?',
+                    '주석에 배상과 과태료·과징금을 포함해 '+m[1]+'백만원을 제시했어요. 과징금 단독 금액은 이 합계에서 구별할 수 없어요.','UNKNOWN')
+    if title.endswith('· 제1118호'):
+        if re.search(r'제1118호.{0,180}재무제표에 미치는 영향에 대하여 검토 중에 있습니다',body):
+            return ('제1118호가 재무제표에 미칠 영향은 얼마나 구체화됐나요?',
+                    '은행은 재무제표에 미칠 영향을 검토 중이라고 밝혔어요. 영향이 없다고 결론 내린 단계로 해석하기는 어려워요.','UNKNOWN')
+        if '제1118호' in body and '예비 평가' in body and '2027년 3월 31일' in body and '보고할 예정' in body:
+            return ('제1118호 최초 보고 일정과 평가 단계는 어떻게 공시했나요?',
+                    '2027년 1분기 중간재무제표부터 적용할 예정이며 도입 영향에 대해 예비 평가를 진행했다고 밝혔어요.','UNKNOWN')
+
 def assess(title,status,body,old=''):
+    if status in ('은행 주석','안건결정'):
+        fixed=explicit(title,body)
+        if fixed:return fixed
     prompt=f"""한국 은행 회계 실무자를 위해 자료를 분석한다. 자료 종류는 {status}, 제목은 {title}.
 question은 한국어로 구체적인 회계 판단을 묻는 한 문장, answer는 원문에 명시된 판단과 전제만 자연스러운 한국어로 요약한 한두 문장, evidence는 답을 직접 뒷받침하는 원문의 연속 구절 그대로 18~260자다.
 자료에 정보가 부족하거나 관련성이 없으면 세 값 모두 빈 문자열. 제도 소개와 기업의 실제 평가·인식, 고객배상과 과징금, 국제 결정과 국내 시행을 구분한다. 추정액이나 결론을 계산하거나 추론하지 않는다. 잠정 결정은 잠정임을 명시한다.
@@ -122,6 +160,7 @@ def run():
     seen=out['seen']
     refs=out['known']
     tasks=[];errors=[]
+    retry=out.get('attempts',{})
     for kind in ['ifric','dart','nh','kasb','fsc','iasb']:
         if kind in data['failed']:continue
         visited=set()
@@ -132,9 +171,9 @@ def run():
             if urlparse(url).hostname!=SOURCES[kind] or not url.startswith('https://'):raise ValueError('source')
             if kind=='dart' and '연결' not in name and '감사보고서' in name:continue
             if kind!='ifric' and url in refs:continue
-            if kind=='dart' and item['date']<'2027-01-01' and '우리은행 · 분기보고서(2026.09)'!=name:
+            if kind=='dart' and item['date']<'2027-01-01' and not ('분기보고서(2026.09)' in name or '농협은행 · 연결감사보고서(2025.12)'==name):
                 refs.append(url);continue
-            if len(tasks)>=9 and kind!='ifric':break
+            if len(tasks)>=26 and kind!='ifric':break
             try:
                 doc=content(kind,url)
                 rows=[]
@@ -151,24 +190,27 @@ def run():
                     ident=digest(url+title+status+body)
                     if ident in seen:continue
                     # Already editorially covered before the initial automatic edition.
-                    if kind=='ifric' and item['date']<='2026-11' and (topic or item['date']<'2026-11'):
+                    if not out['checked'] and kind=='ifric' and item['date']<='2026-11' and (topic or item['date']<'2026-11'):
                         seen.append(ident);continue
-                    if len(body)<100:continue
+                    if len(body)<60:continue
                     tasks.append((ident,url,title,status,topic,body,kind))
                 if kind!='ifric' and not rows:refs.append(url)
             except Exception as e:
                 errors.append(kind+': '+type(e).__name__)
                 print('review unavailable',kind,type(e).__name__,flush=True)
-    tasks.sort(key=lambda r: (not bool(r[4]),r[6]!='dart',r[3]!='안건결정'))
+    tasks.sort(key=lambda r: (retry.get(r[0],0),not bool(r[4]),r[6]!='dart',r[3]!='안건결정'))
     handled=set()
-    for ident,url,title,status,topic,body,kind in tasks[:7]:
+    fixed=[t for t in tasks if t[3] in ('은행 주석','안건결정') and explicit(t[2],t[5])]
+    natural=[t for t in tasks if t not in fixed]
+    for ident,url,title,status,topic,body,kind in fixed+natural[:5]:
         try:
             previous=next((row['answer'] for row in entries if (topic and row['topic']==topic) or row['title']==title),'')
             old=previous or (base['I'][topic-1]['r'] if topic else '')
-            question,answer,change=assess(title,status,body,old)
+            question,answer,change=explicit(title,body) if status in ('은행 주석','안건결정') and explicit(title,body) else assess(title,status,compact(body,3800),old)
             changed=bool(old and status=='안건결정' and change=='CHANGED')
             rec=dict(id=ident,topic=topic,title=title[:176],question=question,answer=answer,
-                     url=url,status=status,checked=date(),changed=changed,source=kind)
+                     url=url,status=status,checked=date(),changed=changed,source=kind,method='rule' if status in ('은행 주석','안건결정') and explicit(title,body) else 'model')
+            retry.pop(ident,None)
             entries.insert(0,rec)
             seen.append(ident)
             handled.add(url)
@@ -176,11 +218,13 @@ def run():
         except Exception as e:
             print('review held',kind,ident[:10],type(e).__name__,str(e)[:60],flush=True)
             errors.append(kind+': held')
+            retry[ident]=1+retry.get(ident,0)
     for url in sorted(handled):
         if all(t[0] in seen for t in tasks if t[1]==url) and 'ifric-update' not in url:refs.append(url)
+    out['attempts']=retry
     out['checked']=date()
-    out['pending']=len(errors)+max(0,len(tasks)-7)
-    out['entries']=entries[:120]
+    out['pending']=len(errors)+max(0,len(natural)-5)
+    out['entries']=[entry for i,entry in enumerate(entries) if i<120 or entry['topic']]
     out['known']=list(dict.fromkeys(refs))
     ROOT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
     print('REVIEW',len(tasks),'candidates',len(handled),'updated sources',out['pending'],'pending')
