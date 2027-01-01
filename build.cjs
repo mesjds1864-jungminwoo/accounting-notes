@@ -1,0 +1,20 @@
+const fs=require('fs'),read=p=>fs.readFileSync(p,'utf8')
+const data=require('./content.json'),{I,R,C,S}=data
+const assert=require('node:assert/strict')
+require('./verify.cjs')(data)
+for(const x of [...I,...R]){
+ assert(x.u.length&&x.u.every(u=>u?.[0]&&u[1].startsWith('https://')))
+ assert(x.s&&x.r&&x.p&&C[x.c-1]&&[0,1].includes(x.o))
+}
+for(const x of C)assert(x.q.length===3&&x.s.every(([n])=>Object.fromEntries(S)[n]))
+let html=read('page.html')
+ .replace('/*LICENSE*/',()=>read('source/OFL.txt'))
+ .replace('/*BANKCSS*/',()=>read('bank.css'))
+ .replace('<!--BANKS-->',()=>require('./bank-page.cjs')())
+ .replace('<!--READONLY-->',()=>require('./readonly.cjs')(data))
+ .replace('/*DATA*/',()=> 'const {I,R,C,S,U,links,projects}='+JSON.stringify(data).replaceAll('<','\\u003c')+';\n')
+ .replace('/*JS*/',()=>['search.js','study.js','app.js','bank-ui.js','quiz.js'].map(read).join('\n;\n'))
+html=html.replace('pretendard.woff2','data:font/woff2;base64,'+fs.readFileSync('source/pretendard.woff2').toString('base64'))
+fs.mkdirSync('site',{recursive:true})
+fs.writeFileSync('site/index.html',html)
+console.log('회계 노트 검증 및 생성 완료')

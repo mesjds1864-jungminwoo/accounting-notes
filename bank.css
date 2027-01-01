@@ -1,0 +1,65 @@
+nav .wrap{grid-template-columns:repeat(4,minmax(0,1fr)) auto;gap:2px}
+nav a{font-size:.91rem;letter-spacing:-.045em}
+#size{padding:0 3px;min-width:42px}
+.visuallyHidden,.topicSwitch input,.topicSwitch legend{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.topicSwitch legend{padding:0;border:0}
+.bankHead{margin-bottom:13px}
+.bankHead h2{font-size:1.15rem}
+#copyBanks{font-size:.88rem}
+.topicSwitch{margin:0;display:grid;grid-template-columns:1fr 1fr;background:var(--paper);padding:4px;border:1px solid var(--rule);border-radius:15px}
+.topicSwitch label{display:grid;place-items:center;text-align:center;font-size:.96rem;font-weight:700;min-height:46px;border-radius:11px;color:var(--muted);cursor:pointer}
+.topicSwitch input:checked+label{color:var(--paper);background:var(--ink)}
+.topicSwitch input:focus-visible+label{outline:3px solid var(--accent);outline-offset:2px}
+.byDate{margin:10px 0 12px}
+.byDate select{font-size:.9rem;max-width:100%}
+.bankTip{padding:14px 15px;background:var(--pale);border-radius:14px}
+.bankTip b{color:var(--accent);font-size:.97rem}
+.bankTip p{font-size:.91rem;margin-top:4px;line-height:1.52}
+.comparison .stat{margin:18px 3px 9px}
+.bankSheet{background:var(--paper);border:1px solid var(--rule);border-radius:16px;margin-bottom:11px}
+.bankCard{border:0;border-bottom:1px solid var(--rule);border-radius:0;margin:0;background:transparent;box-shadow:none}
+.bankCard:last-child{border:0}
+.bankCard summary{padding:14px 33px 13px 13px}
+.bankCard summary:after{right:13px;bottom:auto;top:21px;width:8px;height:8px}
+.bankCard[open]>summary:after{top:25px}
+.numbersRow{display:grid;grid-template-columns: .61fr 1.1fr 1fr;align-items:baseline;font-size:1.02rem;letter-spacing:-.02em;line-height:1.28}
+.numbersRow>span{text-align:right}
+.numbersRow.headings>span:first-child{text-align:left}
+.numbersRow .bal,.numbersRow .fine,.ledger strong{font-variant-numeric:tabular-nums;font-weight:720}
+.numbersRow .fine{color:var(--accent)}
+.numbersRow .dim{font-weight:570;color:var(--muted);font-size:.88rem}
+.numbersRow.headings{padding:4px 34px 8px 14px;font-size:.85rem;font-weight:680;letter-spacing:-.035em}
+.headings small{display:block;font-size:.79rem;font-weight:490;margin-top:4px;letter-spacing:0}
+.range{display:block;font-size:.84rem;color:var(--muted);margin-top:5px}
+.impactRow{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap}
+.impactLead{display:block;margin-top:6px;font-size:.96rem;line-height:1.48}
+.levy{font-size:.92rem;padding:11px 13px;border-radius:11px;background:var(--bg);margin-top:14px}
+.evidence{font-size:.84rem;color:var(--muted);margin:12px 0 4px}
+.evidence a{display:inline-flex;align-items:center;margin-right:16px;min-height:44px;font-weight:620;font-size:.91rem}
+.ledger{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:.92rem;padding:6px 14px 10px}
+.ledger strong{color:var(--accent);font-size:1.08rem}
+.coverage{padding-top:14px;border-top:1px solid var(--rule)}
+#jumpIssue{margin-top:14px}
+@media(max-width:420px){
+ nav a{font-size:.835rem}
+ .big nav a{font-size:.76rem}
+ .big .numbersRow{font-size:.91rem}
+ .big .numbersRow.headings{font-size:.74rem}
+ .big .headings small{font-size:.69rem}
+}
+@media(max-width:350px){
+ nav a,.big nav a{font-size:13.5px}
+ nav .wrap{gap:0;padding-inline:4px}
+ .bankCard summary{padding-inline:10px 28px}
+ .numbersRow.headings{padding-inline:11px 29px;font-size:.8rem}
+ .numbersRow{font-size:.96rem}
+ .big .numbersRow{font-size:.82rem}
+ .big .numbersRow.headings{font-size:.7rem}
+ .big .bankHead h2{font-size:1rem}
+ #copyBanks{font-size:.82rem;padding-inline:8px}
+}
+@media(min-width:600px){
+ .bankCard summary{padding-inline:20px 48px}
+ .numbersRow.headings{padding-inline:21px 49px}
+ .bankCard summary:after{right:21px}
+}
