@@ -2,6 +2,10 @@
 import calendar, datetime as dt, json, re, time
 from pathlib import Path
 from urllib.parse import quote
+import sys
+if __name__=='__main__' and '--system-trust' in sys.argv:
+    import truststore
+    truststore.inject_into_ssl()
 import requests
 from bs4 import BeautifulSoup
 
@@ -153,6 +157,9 @@ def main():
     data=json.loads(file.read_text(encoding='utf8')) if file.exists() else {'sources':{}}
     sources=data['sources']
     tasks={'ifric':lambda:updates('ifric'),'iasb':lambda:updates('iasb'),'mpm':lambda:project('mpm'),'fvoci':lambda:project('fvoci'),'kasb':domestic,'fsc':regulator,'nh':nh,'dart':lambda:filings(sources.get('dart',{}).get('checked'))}
+    if '--retry' in sys.argv:
+        if not data.get('failed'):return
+        if data.get('attempt')==day:tasks={k:tasks[k] for k in data['failed']}
     data.update(attempt=day,failed=[])
     for key,fn in tasks.items():
         try:
@@ -161,8 +168,8 @@ def main():
             sources[key]=merge(old,items,key)
             print(key,len(items),'found',sum(x not in old.get('items',[]) for x in items),'new',flush=True)
         except Exception as e:
-            print('::warning::'+key+' '+type(e).__name__+' '+str(e)[:90],flush=True)
+            print('::warning::'+key+' '+type(e).__name__+' '+str(e)[-210:],flush=True)
             data['failed'].append(key)
     if len(data['failed'])==len(tasks):raise SystemExit('All sources unavailable')
-    file.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n',encoding='utf8')
+    file.write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf8'))
 if __name__=='__main__':main()
