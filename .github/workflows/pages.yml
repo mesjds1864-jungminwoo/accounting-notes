@@ -11,7 +11,26 @@ concurrency:
   group: accounting-pages
   cancel-in-progress: false
 jobs:
+  collect:
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: windows-latest
+    timeout-minutes: 18
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: python -m pip install -q requests==2.32.5 beautifulsoup4==4.14.3 truststore==0.10.4
+      - run: python -B scan.py --system-trust
+      - uses: actions/upload-artifact@v7
+        with:
+          name: checked-lists
+          path: bulletin.json
+          retention-days: 2
   check:
+    needs: collect
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 50
     permissions:
@@ -20,13 +39,23 @@ jobs:
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
-      - name: 공개 자료 수집
+      - uses: actions/download-artifact@v8
+        if: needs.collect.result == 'success'
+        with:
+          name: checked-lists
+      - name: 누락된 공시를 별도 서버에서 재조회
+        env:
+          FIRST: ${{ needs.collect.result }}
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         run: |
           python -m pip install --disable-pip-version-check requests==2.32.5 beautifulsoup4==4.14.3 pypdf==6.12.0
           python -B test_scan.py
           python -B test_review.py
-          python -B scan.py
+          if [[ "$FIRST" == success ]]; then
+            python -B scan.py --retry
+          else
+            python -B scan.py
+          fi
       - name: 공식 원문 분석과 근거 재검토
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         timeout-minutes: 40
@@ -49,7 +78,7 @@ jobs:
         with:
           path: site
   publish:
-    if: github.ref == 'refs/heads/main'
+    if: ${{ !cancelled() && needs.check.result == 'success' && github.ref == 'refs/heads/main' }}
     needs: check
     runs-on: ubuntu-latest
     timeout-minutes: 8

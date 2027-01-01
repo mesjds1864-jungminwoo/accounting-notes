@@ -199,7 +199,7 @@ def main():
         if not data.get('failed'):return
         if data.get('attempt')==day:tasks={k:tasks[k] for k in data['failed']}
     data.update(attempt=day,failed=[],alternatives={})
-    if 'dart' in tasks:tasks['nh']=tasks.pop('nh') if 'nh' in tasks else nh
+    if 'dart' in tasks and 'nh' in tasks:tasks['nh']=tasks.pop('nh')
     for key,fn in tasks.items():
         try:
             items=fn()
@@ -215,6 +215,6 @@ def main():
             if audits:
                 data['alternatives']['nh']=dict(checked=day,items=audits)
                 print('NH: DART audit fallback',len(audits),audits[0]['date'])
-    if len(data['failed'])==len(tasks):raise SystemExit('All sources unavailable')
+    if len(data['failed'])==8:raise SystemExit('All sources unavailable')
     file.write_bytes((json.dumps(data,ensure_ascii=False,indent=2)+'\n').encode('utf8'))
 if __name__=='__main__':main()
