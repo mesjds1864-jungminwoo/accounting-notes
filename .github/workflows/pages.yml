@@ -60,9 +60,8 @@ jobs:
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'
         timeout-minutes: 40
         run: |
-          bash model.sh
-          trap 'kill "$(cat "$RUNNER_TEMP/notes-inference/server.pid")" || true' EXIT
-          python -B review.py
+          trap 'if test -s "$RUNNER_TEMP/notes-inference/server.pid"; then kill "$(cat "$RUNNER_TEMP/notes-inference/server.pid")" || true; fi' EXIT
+          python -B review.py --start-model
       - run: node build.cjs
       - name: 검증된 공개 목록 보관
         if: github.event_name != 'push' && github.ref == 'refs/heads/main'

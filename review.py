@@ -1,5 +1,5 @@
 """Content review on an isolated GitHub runner. The model has no tools, credentials or write access to Git."""
-import json, re, hashlib, time
+import json, re, hashlib, subprocess, sys
 from pathlib import Path
 from urllib.parse import urlparse
 import requests
@@ -98,6 +98,11 @@ def safe(text,original):
 
 def explicit(title,body):
     # Narrow templates apply only to facts explicitly linked inside the same note.
+    if (title.startswith('Assessment of Specified Main Business Activities for a Manufacturer-Lessor')
+        and 'could reasonably conclude that its aggregated lease activity' in body
+        and 'a main business activity of providing financing to customers' in body):
+        return ('차량 제조사의 금융리스와 운용리스를 한 사업으로 평가해도 될까요?',
+                '이 사례에서는 두 리스를 합쳐 고객 금융을 제공하는 주된 사업으로 보는 판단이 합리적이었어요. 리스의 성격과 관리·자금조달 방식 등 실제 사업 증거를 함께 살펴야 해요.','UNKNOWN')
     if title.startswith('Labels of Subtotals') and 'is not required to explicitly list all the elements' in body and 'related descriptions in the notes' in body:
         return ('MPM 이름에 제외한 모든 항목을 써야 하나요?',
                 '이름과 관련 주석 설명이 제1118호 요건을 충족하면 항목을 이름에 전부 열거할 필요는 없어요. 이름은 지표의 특성을 충실히 나타내야 하며 이용자를 오도해서는 안 돼요.','UNKNOWN')
@@ -118,6 +123,10 @@ def explicit(title,body):
             return ('ELS 관련 충당부채는 어떤 항목을 포함하나요?',
                     '주석에 배상과 과태료·과징금을 포함해 '+m[1]+'백만원을 제시했어요. 과징금 단독 금액은 이 합계에서 구별할 수 없어요.','UNKNOWN')
     if title.endswith('· 제1118호'):
+        if ('일부 중간합계가 변경될 것으로 예상' in body and '범주 재분류 자체로 당기순손익이 변경되지는 않습니다' in body
+            and '구체적인 재무적 영향을 산정' in body):
+            return ('손익 범주를 바꾸면 당기순손익도 달라지나요?',
+                    '은행은 영업손익 등 일부 중간합계가 달라질 것으로 예상했어요. 범주 재분류 자체로는 당기순손익이 변하지 않으며, 구체적인 재무 영향은 산정 중이라고 밝혔어요.','UNKNOWN')
         if re.search(r'제1118호.{0,180}재무제표에 미치는 영향에 대하여 검토 중에 있습니다',body):
             return ('제1118호가 재무제표에 미칠 영향은 얼마나 구체화됐나요?',
                     '은행은 재무제표에 미칠 영향을 검토 중이라고 밝혔어요. 영향이 없다고 결론 내린 단계로 해석하기는 어려워요.','UNKNOWN')
@@ -210,6 +219,8 @@ def run():
     handled=set()
     fixed=[t for t in tasks if t[3] in ('은행 주석','안건결정') and explicit(t[2],t[5])]
     natural=[t for t in tasks if t not in fixed]
+    if natural and '--start-model' in sys.argv:
+        subprocess.run(['bash','model.sh'],check=True)
     for ident,url,title,status,topic,body,kind in fixed+natural[:5]:
         try:
             previous=next((row['answer'] for row in entries if (topic and row['topic']==topic) or row['title']==title),'')
