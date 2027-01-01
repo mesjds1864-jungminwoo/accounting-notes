@@ -302,6 +302,25 @@
     }
   },
   "attempt": "2027-01-01",
-  "failed": [],
-  "alternatives": {}
+  "failed": [
+    "fsc",
+    "nh"
+  ],
+  "alternatives": {
+    "nh": {
+      "checked": "2027-01-01",
+      "items": [
+        {
+          "title": "농협은행 · 연결감사보고서(2025.12)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003539",
+          "date": "2026-03-31"
+        },
+        {
+          "title": "농협은행 · 감사보고서(2025.12)",
+          "url": "https://dart.fss.or.kr/dsaf001/main.do?rcpNo=20260331003536",
+          "date": "2026-03-31"
+        }
+      ]
+    }
+  }
 }
