@@ -232,6 +232,7 @@ def run():
     out['attempts']=retry
     out['checked']=date()
     out['pending']=len(errors)+max(0,len(natural)-5)
+    entries.sort(key=lambda r:(r['checked'],r['url'].split('rcpNo=')[-1] if r['source']=='dart' else ''),reverse=True)
     out['entries']=[entry for i,entry in enumerate(entries) if i<120 or entry['topic']]
     out['known']=list(dict.fromkeys(refs))
     ROOT.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n',encoding='utf8')

@@ -46,6 +46,30 @@ try{
  if(data&&typeof data==='object')cache=data
 }catch{persistent=false}
 const marks=new Set(I.filter(x=>Array.isArray(cache.marks)&&cache.marks.includes(x.id)).map(x=>x.id))
+const reviewed=new Set(Array.isArray(cache.reviewed)?cache.reviewed:[])
+function flagReviews(){
+ const all=$all('details.autoCard')
+ for(const el of all){
+  const id=el.dataset.entry
+  if(reviewed.has(id))continue
+  const span=document.createElement('span')
+  span.className='pill update';span.textContent='새로 추가'
+  el.querySelector('.meta').prepend(span)
+  el.addEventListener('toggle',()=>{
+   if(!el.open)return
+   reviewed.add(id);span.remove();save();counts()
+  },{once:true})
+ }
+ function counts(){
+  for(const group of $all('.cloud')){
+   const n=group.querySelectorAll('.autoCard .update').length
+   const label=group.querySelector('summary .small')
+   label.textContent='자동 검토 '+group.querySelectorAll('.autoCard').length+'건'+(n?' · 읽지 않은 항목 '+n+'건':'')
+  }
+ }
+ counts()
+}
+flagReviews()
 const {versions,changes}=editionFor(I,cache.versions,cache.changes)
 let schedule={},results={},runs={},mode=['core','extra','five','wrong'].includes(cache.mode)?cache.mode:'five'
 const changedQuestions=new Set()
@@ -71,7 +95,7 @@ for(const m of ['core','extra','five','wrong']){
 }
 function wrong(){return Object.keys(qs).filter(k=>schedule[k]?.missed)}
 function save(){
- if(persistent)try{localStorage.setItem(key,JSON.stringify({schema:2,marks:[...marks],mode,results,runs,schedule,versions,changes}))}catch{persistent=false}
+ if(persistent)try{localStorage.setItem(key,JSON.stringify({schema:2,reviewed:[...reviewed],marks:[...marks],mode,results,runs,schedule,versions,changes}))}catch{persistent=false}
  $('storage').textContent=(persistent?'책갈피와 학습 기록, 쟁점 변경 확인 기록은 이 브라우저에만 남아요.':'기기 저장을 사용할 수 없어 쟁점과 학습 기록은 이 화면을 닫으면 사라져요.')+' 검색어와 검토 메모는 저장하거나 전송하지 않아요.'
 }
 const types=[
@@ -129,7 +153,7 @@ function find(){
  const usable=ids.length||groups.length||pars.length
  const hits=usable?I.filter((x,i)=>ids.every(n=>x.p.includes(nameOf(n)))&&groups.every(g=>g.some(t=>issueText[i].includes(t)))&&pars.every(p=>matchesParagraph({s:x.p.split(' · ').map(z=>[z.match(/제(\d{4})호/)?.[1],z.replace(/제\d{4}호/,'')])},p,ids))):[]
  const auto=raw.length>1?reviews.filter(r=>normalize(r.title+r.question+r.answer).includes(normalize(raw))):[]
- $('matches').innerHTML=hits.map(x=>issue(x)).join('')+auto.map(r=>'<details><summary><span class="meta">AI 검토 · '+esc(r.status)+'</span><b>'+esc(r.question)+'</b></summary><div class="inside"><p>'+esc(r.answer)+'</p>'+sources([[r.title,r.url]])+'</div></details>').join('')
+ $('matches').innerHTML=hits.map(x=>issue(x)).join('')+auto.map(r=>'<details><summary><span class="meta">'+(r.method==='rule'?'문구 대조':'AI 검토')+' · '+esc(r.status)+'</span><b>'+esc(r.question)+'</b></summary><div class="inside"><p>'+esc(r.answer)+'</p>'+sources([[r.title,r.url]])+'</div></details>').join('')
  $('jump').hidden=!hits.length&&!auto.length
  $('hitCount').textContent='관련 쟁점 '+(hits.length+auto.length)+'개'
  let r=C.filter(x=>(!area||area===x.a)&&ids.every(n=>contains(x,n))&&pars.every(p=>matchesParagraph(x,p,ids)))
